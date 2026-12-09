@@ -3,6 +3,18 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Voorkeursdomein: HTTPS zonder www (Apache met directe TLS)
+RewriteCond %{HTTP_HOST} ^www\.garagepeter\.be$ [NC]
+RewriteRule ^ https://garagepeter.be%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^garagepeter\.be$ [NC]
+RewriteRule ^ https://garagepeter.be%{REQUEST_URI} [R=301,L,NE]
+
+# Aanvullende oude URL's uit Search Console
+RewriteRule ^autoverhuur-in-bredene-via-oscar-personenwagens-bestelwagens-minibussen/?$ /autoverhuur-bredene-oscar.html [R=301,L,NC]
+RewriteRule ^autoverhuur-bredene-nieuwe-opel-corsa-citroen-c3-garage-peter/?$ /nieuws/nieuwe-huurwagens-opel-corsa-citroen-c3-2026.html [R=301,L,NC]
+RewriteRule ^dacia-center-is-nu-garage-peter/?$ /over-ons.html [R=301,L,NC]
+
 # Juridische pagina's: nette URL's naar HTML-bestanden
 RewriteRule ^privacy/?$ /privacy.html [R=301,L,NC]
 RewriteRule ^factuur-voorwaarden/?$ /factuur-voorwaarden.html [R=301,L,NC]
